@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV IntegrityGuard | Defence Computer Vision Integrity Assurance Command Center</title>
+  <meta name="description" content="Trustworthy Computer Vision Integrity Assurance for Data, Models, and Inference Outputs in Multi-Contributor Defence Pipelines under Blockchain & Cybersecurity.">
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Cyber Defence Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Defence Classification Banner -->
+  <div class="defence-classification-bar">
+    <span class="badge-pulse"></span>
+    <span>RESTRICTED // DEFENCE CYBER COMMAND &bull; MINISTRY OF DEFENCE</span>
+    <span class="d-none d-md-inline">&bull; PROJECT CV-INTEGRITYGUARD</span>
+    <span class="d-none d-lg-inline">&bull; DISA CLASSIFICATION: TOP SECRET COMPARTMENTED</span>
+  </div>
+
+  <!-- Ambient Cyber Grid Background -->
+  <div class="cyber-bg-grid"></div>
+
+  <!-- Global Toast Notification Container -->
+  <div id="cyberToastContainer" style="position: fixed; top: 40px; right: 24px; z-index: 2000;"></div>
+
+  <!-- App Main Wrapper -->
+  <div class="app-container">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar-wrapper" id="sidebarWrapper">
+      <div class="sidebar-header">
+        <div class="brand-shield">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+        <div class="brand-text">
+          <h1>CV <span>GUARD</span></h1>
+          <span class="sub-brand">Defence Vision Assurance</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations</div>
+        <a href="#dashboard" class="nav-link active" data-view-target="dashboard" id="nav-dashboard">
+          <i class="fas fa-gauge-high"></i>
+          <span>Dashboard</span>
+          <span class="nav-badge verified">LIVE</span>
+        </a>
+        <a href="#data-registry" class="nav-link" data-view-target="data-registry" id="nav-data-registry">
+          <i class="fas fa-database"></i>
+          <span>Data Registry</span>
+          <span class="nav-badge info">156</span>
+        </a>
+        <a href="#model-registry" class="nav-link" data-view-target="model-registry" id="nav-model-registry">
+          <i class="fas fa-brain"></i>
+          <span>Model Registry</span>
+          <span class="nav-badge purple">48</span>
+        </a>
+
+        <div class="nav-section-title mt-2">Integrity Lab</div>
+        <a href="#inference-verification" class="nav-link" data-view-target="inference-verification" id="nav-inference">
+          <i class="fas fa-crosshairs"></i>
+          <span>Inference Verification</span>
+          <span class="nav-badge verified">CV TENSOR</span>
+        </a>
+        <a href="#integrity-verification" class="nav-link" data-view-target="integrity-verification" id="nav-integrity">
+          <i class="fas fa-fingerprint"></i>
+          <span>Integrity Verification</span>
+          <span class="nav-badge tampered">DIFF TOOL</span>
+        </a>
+
+        <div class="nav-section-title mt-2">Consensus & Audit</div>
+        <a href="#blockchain-ledger" class="nav-link" data-view-target="blockchain-ledger" id="nav-ledger">
+          <i class="fas fa-link"></i>
+          <span>Blockchain Ledger</span>
+          <span class="nav-badge purple">PBFT</span>
+        </a>
+        <a href="#contributors" class="nav-link" data-view-target="contributors" id="nav-contributors">
+          <i class="fas fa-users-viewfinder"></i>
+          <span>Contributors</span>
+          <span class="nav-badge info">32</span>
+        </a>
+        <a href="#audit-history" class="nav-link" data-view-target="audit-history" id="nav-audit">
+          <i class="fas fa-clock-rotate-left"></i>
+          <span>Audit History</span>
+          <span class="nav-badge" style="background: rgba(255,255,255,0.1); color: #fff;">LOGS</span>
+        </a>
+
+        <div class="nav-section-title mt-2">Access Control</div>
+        <a href="#login" class="nav-link" data-view-target="login" id="nav-login">
+          <i class="fas fa-lock"></i>
+          <span>Clearance Terminal</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Bottom Telemetry -->
+      <div class="sidebar-telemetry">
+        <div class="telemetry-box">
+          <div class="telemetry-row">
+            <span class="telemetry-label"><i class="fas fa-network-wired text-info me-1"></i> Consensus Nodes:</span>
+            <span class="telemetry-val text-success">28 / 28 In-Sync</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label"><i class="fas fa-cube text-primary me-1"></i> Block Height:</span>
+            <span class="telemetry-val text-info" id="telemetryBlockHeight">#4914</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="telemetry-label"><i class="fas fa-key text-warning me-1"></i> Hashing Engine:</span>
+            <span class="telemetry-val text-light">SHA-256 Active</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+
+      <!-- Top Command Bar -->
+      <header class="top-command-bar" id="topCommandBar">
+        <div class="command-bar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title-group">
+            <h2 id="pageTitleText">Command Overview</h2>
+            <p id="pageSubtitleText">Real-time multi-contributor CV pipeline security telemetry</p>
+          </div>
+        </div>
+
+        <div class="system-status-ticker d-none d-xl-flex">
+          <div class="status-indicator">
+            <span class="indicator-dot"></span>
+            <span class="fw-bold text-success">SYSTEM SECURE</span>
+          </div>
+          <span class="text-dim">|</span>
+          <span>LATENCY: <strong id="telemetryLatency" class="text-info">14.2ms</strong></span>
+          <span class="text-dim">|</span>
+          <span>TIME: <strong id="telemetryClock" class="text-light">20:25:12 IST</strong></span>
+        </div>
+
+        <div class="command-bar-right">
+          <!-- Clearance Badge -->
+          <div class="defence-clearance-pill" id="headerClearanceBadge">
+            <i class="fas fa-shield-halved"></i>
+            <span>TOP SECRET // LVL 5</span>
+          </div>
+
+          <!-- Notification Bell -->
+          <button class="header-btn" id="btnToggleNotifications" title="Security Notifications">
+            <i class="far fa-bell"></i>
+            <span class="notification-badge" id="unreadNotifCount">3</span>
+          </button>
+
+          <!-- Notifications Dropdown Panel -->
+          <div class="notifications-panel" id="notificationsPanel">
+            <div class="notifications-header">
+              <span><i class="fas fa-shield-virus text-danger me-1"></i> SECURITY NOTIFICATIONS</span>
+              <button class="btn-cyber-action" id="btnMarkNotificationsRead" style="font-size: 0.7rem;">Mark Read</button>
+            </div>
+            <div class="notification-items">
+              <div class="notification-item unread">
+                <div class="notif-icon alert"><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="notif-content">
+                  <div class="notif-title">Tamper Alert: Camo Masks Archive</div>
+                  <div class="notif-desc">SHA-256 checksum mismatch detected on asset DS-CAMO-0199 from Frontier Defence.</div>
+                  <div class="notif-time">18 minutes ago &bull; Node #07</div>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notif-icon success"><i class="fas fa-check"></i></div>
+                <div class="notif-content">
+                  <div class="notif-title">Block #4914 Sealed & Committed</div>
+                  <div class="notif-desc">PBFT consensus reached with 8 dataset transactions verified.</div>
+                  <div class="notif-time">48 minutes ago &bull; Consensus Alpha</div>
+                </div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notif-icon info"><i class="fas fa-cube"></i></div>
+                <div class="notif-content">
+                  <div class="notif-title">Model Checkpoint Sealed</div>
+                  <div class="notif-desc">YOLOv8x-MilDefense-FLIR v3.2.0 weights hash locked on ledger.</div>
+                  <div class="notif-time">1 hour ago &bull; DRDO Cyber Wing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Dropdown Pill -->
+          <div class="user-profile-btn" id="headerUserProfile">
+            <div class="user-avatar-hex" id="headerUserAvatar">VS</div>
+            <div class="user-meta d-none d-sm-block">
+              <div class="user-name" id="headerUserName">Col. Vikram Sharma</div>
+              <div class="user-role" id="headerUserRole">Lead Security Officer</div>
+            </div>
+            <button class="btn-cyber-action ms-2" id="btnLogout" title="Log out / Lock Terminal">
+              <i class="fas fa-right-from-bracket"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers Body -->
+      <main class="content-body">
+
+        <!-- ==========================================================================
+             PAGE 1: LOGIN TERMINAL
+             ========================================================================== -->
+        <section class="view-section" id="view-login">
+          <div class="login-view-container">
+            <div class="login-card">
+              <div class="login-brand-header">
+                <div class="shield-icon">
+                  <i class="fas fa-shield-halved"></i>
+                </div>
+                <h3 style="font-family: var(--font-display); font-weight: 800; color: var(--text-bright); letter-spacing: 0.05em;">
+                  CV <span style="color: var(--cyan-core);">INTEGRITYGUARD</span>
+                </h3>
+                <div style="font-family: var(--font-tech); font-size: 0.85rem; color: var(--cyan-core); letter-spacing: 0.15em; text-transform: uppercase;">
+                  Defence Cyber Command &bull; Secure Clearance Portal
+                </div>
+              </div>
+
+              <div class="alert alert-danger py-2 px-3 mb-4" style="background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.3); font-size: 0.78rem; color: #fda4af;">
+                <i class="fas fa-triangle-exclamation me-1"></i>
+                <strong>RESTRICTED MILITARY SYSTEM:</strong> Unauthorized access attempts are monitored, logged, and subject to legal prosecution under Defence Cyber Regulations.
+              </div>
+
+              <form id="defenceLoginForm">
+                <div class="mb-3">
+                  <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;">
+                    Officer / Contributor Personnel ID
+                  </label>
+                  <div class="cyber-input-group">
+                    <input type="text" id="loginOfficerId" class="cyber-input" placeholder="e.g. DEF-CYBER-884" value="DEF-OFFICER-701" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;">
+                    Security Clearance Level
+                  </label>
+                  <select id="loginClearanceSelect" class="cyber-input">
+                    <option value="TOP SECRET // LVL 5" selected>LEVEL 5 - TOP SECRET (Full Assurance & Quorum Rights)</option>
+                    <option value="SECRET // LVL 4">LEVEL 4 - SECRET (Model & Dataset Contributor)</option>
+                    <option value="CONFIDENTIAL // LVL 3">LEVEL 3 - CONFIDENTIAL (External Auditor / Analyst)</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;">
+                    2FA Cryptographic Hardware Token / Passcode
+                  </label>
+                  <div class="cyber-input-group">
+                    <input type="password" class="cyber-input font-monospace" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" value="MOD-CYBER-SECURE-KEY">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-cyber btn-cyber-primary w-100 py-2">
+                  <i class="fas fa-fingerprint"></i> Authenticate & Enter Command Center
+                </button>
+              </form>
+
+              <!-- Quick Demo Credentials for Fast Evaluation -->
+              <div class="demo-credentials-box">
+                <div class="demo-creds-title"><i class="fas fa-key"></i> Quick Evaluation Access (Phase 1)</div>
+                <div class="demo-btn-group">
+                  <button type="button" class="btn-cyber btn-cyber-secondary btn-cyber-sm" id="btnDemoLoginLead">
+                    <i class="fas fa-user-shield"></i> Lead Officer (L5)
+                  </button>
+                  <button type="button" class="btn-cyber btn-cyber-secondary btn-cyber-sm" id="btnDemoLoginContributor">
+                    <i class="fas fa-microchip"></i> Contributor (L4)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 2: DASHBOARD
+             ========================================================================== -->
+        <section class="view-section active" id="view-dashboard">
+          
+          <!-- KPI Metric Cards Grid (8 stats requested) -->
+          <div class="kpi-grid">
+            <!-- 1. Total Datasets -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Total Datasets</span>
+                <div class="kpi-icon"><i class="fas fa-database"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiTotalDatasets">156</div>
+              <div class="kpi-subtext">
+                <span class="trend-up"><i class="fas fa-arrow-up"></i> +12 this week</span>
+                <span>across 32 labs</span>
+              </div>
+            </div>
+
+            <!-- 2. Verified Models -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Verified Models</span>
+                <div class="kpi-icon"><i class="fas fa-brain"></i></div>
+              </div>
+              <div class="kpi-value" id="kpiVerifiedModels">48</div>
+              <div class="kpi-subtext">
+                <span class="trend-up"><i class="fas fa-shield-check"></i> 100% Weights Sealed</span>
+              </div>
+            </div>
+
+            <!-- 3. Inference Records -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Inference Records</span>
+                <div class="kpi-icon"><i class="fas fa-crosshairs"></i></div>
+              </div>
+              <div class="kpi-value">24,912</div>
+              <div class="kpi-subtext">
+                <span class="text-info"><i class="fas fa-check-double"></i> Tensor notarized</span>
+              </div>
+            </div>
+
+            <!-- 4. Verified Assets -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Verified Assets</span>
+                <div class="kpi-icon"><i class="fas fa-shield-heart"></i></div>
+              </div>
+              <div class="kpi-value text-success">99.4%</div>
+              <div class="kpi-subtext">
+                <span class="trend-up"><i class="fas fa-circle-check"></i> Bit-level validated</span>
+              </div>
+            </div>
+
+            <!-- 5. Tampered Assets (Alert Card) -->
+            <div class="kpi-card alert-card">
+              <div class="kpi-top">
+                <span class="kpi-title" style="color: #fda4af;">Tampered Assets</span>
+                <div class="kpi-icon"><i class="fas fa-triangle-exclamation"></i></div>
+              </div>
+              <div class="kpi-value text-danger">3 Flagged</div>
+              <div class="kpi-subtext">
+                <span class="trend-alert"><i class="fas fa-biohazard"></i> Quarantined in audit</span>
+              </div>
+            </div>
+
+            <!-- 6. Blockchain Transactions -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Blockchain Txns</span>
+                <div class="kpi-icon"><i class="fas fa-link"></i></div>
+              </div>
+              <div class="kpi-value" style="color: var(--purple-blockchain);">68,142</div>
+              <div class="kpi-subtext">
+                <span>Block #4914 finalized</span>
+              </div>
+            </div>
+
+            <!-- 7. Contributors -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Contributors</span>
+                <div class="kpi-icon"><i class="fas fa-users-gear"></i></div>
+              </div>
+              <div class="kpi-value">32 Active</div>
+              <div class="kpi-subtext">
+                <span class="text-info">6 Defence Labs</span>
+              </div>
+            </div>
+
+            <!-- 8. Overall Integrity Percentage -->
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-title">Integrity Percentage</span>
+                <div class="kpi-icon"><i class="fas fa-chart-line"></i></div>
+              </div>
+              <div class="kpi-value" style="color: var(--cyan-core);">99.82%</div>
+              <div class="kpi-subtext">
+                <span class="trend-up"><i class="fas fa-award"></i> Defence Grade A+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Bar -->
+          <div class="cyber-card mb-4 p-3 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: rgba(13,21,39,0.5);">
+            <div class="d-flex align-items-center gap-3">
+              <div class="brand-shield" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <div>
+                <div class="fw-bold text-light" style="font-family: var(--font-tech); letter-spacing: 0.05em; text-transform: uppercase;">
+                  Rapid Integrity Operations
+                </div>
+                <div style="font-size: 0.74rem; color: var(--text-muted);">
+                  Quickly compute hashes, verify suspect computer vision weights, or inspect ledger proofs
+                </div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn-cyber btn-cyber-primary btn-cyber-sm" onclick="App.switchView('integrity-verification')">
+                <i class="fas fa-vial-circle-check"></i> Run Hash Diff Check
+              </button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.switchView('data-registry')">
+                <i class="fas fa-cloud-arrow-up"></i> Upload Dataset
+              </button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.switchView('inference-verification')">
+                <i class="fas fa-crosshairs"></i> Test CV Inference
+              </button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.switchView('blockchain-ledger')">
+                <i class="fas fa-cubes"></i> Open Ledger
+              </button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="window.location.href='/api/demo'">
+                <i class="fas fa-bug"></i> Tamper Detection Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Charts Row (Integrity Status Donut & Contributor Activity Stacked Bar) -->
+          <div class="row g-3 mb-4">
+            <div class="col-lg-5">
+              <div class="cyber-card h-100">
+                <div class="cyber-card-header">
+                  <div class="cyber-card-title">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Pipeline Integrity Status</span>
+                  </div>
+                  <span class="cyber-badge verified">LIVE AUDIT</span>
+                </div>
+                <div class="cyber-card-body d-flex flex-column align-items-center justify-content-center" style="height: 310px;">
+                  <canvas id="integrityStatusChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="cyber-card h-100">
+                <div class="cyber-card-header">
+                  <div class="cyber-card-title">
+                    <i class="fas fa-chart-column"></i>
+                    <span>Multi-Contributor Activity Pipeline</span>
+                  </div>
+                  <span class="cyber-badge purple">6-MONTH TREND</span>
+                </div>
+                <div class="cyber-card-body" style="height: 310px;">
+                  <canvas id="contributorActivityChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity & Threat Log Stream -->
+          <div class="cyber-card">
+            <div class="cyber-card-header">
+              <div class="cyber-card-title">
+                <i class="fas fa-timeline"></i>
+                <span>Recent Defence Pipeline Activity</span>
+              </div>
+              <button class="btn-cyber-action" onclick="App.switchView('audit-history')">
+                View Full Audit Trail <i class="fas fa-arrow-right ms-1"></i>
+              </button>
+            </div>
+            <div class="cyber-card-body p-0">
+              <div class="table-responsive-custom">
+                <table class="cyber-table">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Activity Description</th>
+                      <th>Contributor / Node</th>
+                      <th>Cryptographic Proof</th>
+                      <th>Time</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="cyber-badge info">DATASET</span></td>
+                      <td class="text-light fw-bold">Tactical FLIR Dataset Verified & Sealed</td>
+                      <td>DRDO Tactical Vision Lab</td>
+                      <td>
+                        <div class="hash-pill" onclick="CryptoUtils.copyToClipboard('8f43be71c99026338b556f0814a6e01a88b56d35368a1d7f12e8412e612bbd89', 'Hash')">
+                          <span class="hash-text">8f43be71...bbd89</span>
+                          <i class="far fa-copy"></i>
+                        </div>
+                      </td>
+                      <td class="text-muted font-monospace" style="font-size: 0.78rem;">2 mins ago</td>
+                      <td><span class="cyber-badge verified"><i class="fas fa-check"></i> VERIFIED</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="cyber-badge verified">INFERENCE</span></td>
+                      <td class="text-light fw-bold">Inference Output Sealed & Notarized to Ledger</td>
+                      <td>Consensus Node 04 (DRDO)</td>
+                      <td>
+                        <div class="hash-pill" onclick="CryptoUtils.copyToClipboard('fa7129bc84019be7402a559814cc9021bde44109f9317ab770921ec5418b7654', 'Hash')">
+                          <span class="hash-text">fa7129bc...7654</span>
+                          <i class="far fa-copy"></i>
+                        </div>
+                      </td>
+                      <td class="text-muted font-monospace" style="font-size: 0.78rem;">6 mins ago</td>
+                      <td><span class="cyber-badge verified"><i class="fas fa-check"></i> NOTARIZED</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="cyber-badge tampered">ALARM</span></td>
+                      <td class="text-danger fw-bold">Integrity Mismatch Detected on Camo Masks</td>
+                      <td>Audit Daemon #07</td>
+                      <td>
+                        <div class="hash-pill" onclick="CryptoUtils.copyToClipboard('6b3f990145a8de726b1c43099aa123891456bc992211e0954b810935cf91280a', 'Hash')">
+                          <span class="hash-text">6b3f9901...1280a</span>
+                          <i class="far fa-copy"></i>
+                        </div>
+                      </td>
+                      <td class="text-muted font-monospace" style="font-size: 0.78rem;">18 mins ago</td>
+                      <td><span class="cyber-badge tampered"><i class="fas fa-triangle-exclamation"></i> TAMPERED</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="cyber-badge purple">MODEL</span></td>
+                      <td class="text-light fw-bold">ResNet-50 Checkpoint Sealed on Ledger</td>
+                      <td>AeroRecon AI Directorate</td>
+                      <td>
+                        <div class="hash-pill" onclick="CryptoUtils.copyToClipboard('b790412853ec019ab7654a90812cf64019be7402a559814cc9021bde44109f93', 'Hash')">
+                          <span class="hash-text">b7904128...09f93</span>
+                          <i class="far fa-copy"></i>
+                        </div>
+                      </td>
+                      <td class="text-muted font-monospace" style="font-size: 0.78rem;">35 mins ago</td>
+                      <td><span class="cyber-badge verified"><i class="fas fa-check"></i> VERIFIED</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="cyber-badge purple">LEDGER</span></td>
+                      <td class="text-light fw-bold">Block #4914 Mined & PBFT Consensus Confirmed</td>
+                      <td>Consensus-Node-Alpha</td>
+                      <td>
+                        <div class="hash-pill" onclick="CryptoUtils.copyToClipboard('0x89fc32a104b771e491bc0192ea3391d4e0a4f59c11e5a31b489d2c184065f422', 'Block Hash')">
+                          <span class="hash-text">0x89fc32...65f422</span>
+                          <i class="far fa-copy"></i>
+                        </div>
+                      </td>
+                      <td class="text-muted font-monospace" style="font-size: 0.78rem;">48 mins ago</td>
+                      <td><span class="cyber-badge purple"><i class="fas fa-cube"></i> FINALIZED</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 3: DATA REGISTRY
+             ========================================================================== -->
+        <section class="view-section" id="view-data-registry">
+          
+          <!-- Drag & Drop Upload Zone (Attractive File Upload Area) -->
+          <div class="dropzone-container mb-4" id="dataRegistryDropzone">
+            <input type="file" id="dataRegistryFileInput" style="display: none;">
+            <div class="dropzone-icon">
+              <i class="fas fa-cloud-arrow-up"></i>
+            </div>
+            <div class="dropzone-title">UPLOAD DEFENCE COMPUTER VISION DATASET</div>
+            <div class="dropzone-desc">
+              Drag & drop training archives, video streams (.h264, .h265, .mp4), COCO JSON annotations, or sensor point clouds.
+              <strong>Native browser Web Crypto SHA-256 is computed instantaneously upon drop!</strong>
+            </div>
+            <button type="button" class="btn-cyber btn-cyber-primary btn-cyber-sm">
+              <i class="fas fa-folder-open"></i> Browse Local Storage
+            </button>
+
+            <!-- Hashing Progress Bar -->
+            <div class="hashing-progress-box" id="datasetHashingProgressBox">
+              <div class="d-flex justify-content-between font-monospace" style="font-size: 0.75rem;">
+                <span id="datasetHashProgressText" class="text-cyan">Reading file buffer...</span>
+                <span class="text-success"><i class="fas fa-microchip fa-spin"></i> SHA-256 Engine</span>
+              </div>
+              <div class="progress-bar-cyber">
+                <div class="progress-bar-fill" id="datasetProgressBarFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dataset Table Card -->
+          <div class="cyber-card">
+            <div class="cyber-card-header flex-wrap gap-2">
+              <div class="cyber-card-title">
+                <i class="fas fa-layer-group"></i>
+                <span>Registered Computer Vision Datasets</span>
+              </div>
+
+              <!-- Filters & Search -->
+              <div class="d-flex flex-wrap gap-2">
+                <input type="text" id="datasetSearchInput" class="cyber-input" placeholder="Search by file, contributor, or hash..." style="width: 240px;">
+                <select id="datasetTypeFilter" class="cyber-input" style="width: 140px;">
+                  <option value="ALL">All Types</option>
+                  <option value="Thermal">FLIR Thermal</option>
+                  <option value="Video">Video Stream</option>
+                  <option value="COCO">Annotations</option>
+                  <option value="SAR">SAR Radar</option>
+                  <option value="Satellite">Satellite</option>
+                  <option value="Masks">Masks</option>
+                </select>
+                <select id="datasetStatusFilter" class="cyber-input" style="width: 140px;">
+                  <option value="ALL">All Status</option>
+                  <option value="VERIFIED">Verified</option>
+                  <option value="TAMPER DETECTED">Tampered</option>
+                  <option value="PENDING">Pending</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cyber-card-body p-0">
+              <div class="table-responsive-custom">
+                <table class="cyber-table">
+                  <thead>
+                    <tr>
+                      <th>File Name / ID</th>
+                      <th>Type</th>
+                      <th>Contributor</th>
+                      <th>SHA-256 Hash</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dataRegistryTableBody">
+                    <!-- Populated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 4: MODEL REGISTRY
+             ========================================================================== -->
+        <section class="view-section" id="view-model-registry">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+              <h3 style="font-family: var(--font-display); font-weight: 700; color: var(--text-bright); margin: 0;">
+                AI & CV MODEL WEIGHTS REGISTRY
+              </h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">
+                Cryptographically notarized deep learning neural weights (YOLO, ResNet, Vision Transformers)
+              </p>
+            </div>
+            <div class="d-flex gap-2">
+              <input type="text" id="modelSearchInput" class="cyber-input" placeholder="Search models, weights..." style="width: 200px;">
+              <select id="modelStatusFilter" class="cyber-input" style="width: 150px;">
+                <option value="ALL">All Status</option>
+                <option value="ACTIVE_VERIFIED">Active Verified</option>
+                <option value="QUARANTINED">Quarantined</option>
+                <option value="PENDING_AUDIT">Pending Audit</option>
+              </select>
+              <button class="btn-cyber btn-cyber-primary btn-cyber-sm" onclick="App.openModal('registerModelModal')">
+                <i class="fas fa-plus"></i> Register New Model
+              </button>
+            </div>
+          </div>
+
+          <!-- Model Cards Grid -->
+          <div class="row" id="modelRegistryGrid">
+            <!-- Populated by JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 5: INFERENCE VERIFICATION
+             ========================================================================== -->
+        <section class="view-section" id="view-inference-verification">
+          
+          <div class="row g-3 mb-4">
+            <!-- Left Panel: Canvas Detection HUD Viewport -->
+            <div class="col-lg-8">
+              <div class="cyber-card">
+                <div class="cyber-card-header">
+                  <div class="cyber-card-title">
+                    <i class="fas fa-satellite-dish"></i>
+                    <span>Real-time Inference Verification Viewport</span>
+                  </div>
+                  <span id="inferenceVerificationBadge" class="cyber-badge verified">
+                    <i class="fas fa-shield-check"></i> INFERENCE INTEGRITY SECURED
+                  </span>
+                </div>
+
+                <div class="cyber-card-body p-3">
+                  <!-- Preset Scenarios Selector Buttons -->
+                  <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button class="btn-cyber btn-cyber-secondary btn-cyber-sm active" data-scenario="flir_drone">
+                      <i class="fas fa-moon"></i> FLIR Night Drone Recon
+                    </button>
+                    <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-scenario="border_breach">
+                      <i class="fas fa-person-shelter"></i> Border Perimeter CCTV
+                    </button>
+                    <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-scenario="aerial_recon">
+                      <i class="fas fa-plane-up"></i> Airfield Runway Satellite
+                    </button>
+                    <label class="btn-cyber btn-cyber-secondary btn-cyber-sm ms-auto" style="cursor: pointer;">
+                      <i class="fas fa-upload"></i> Test Custom Image
+                      <input type="file" id="customInferenceImageInput" accept="image/*" style="display: none;">
+                    </label>
+                  </div>
+
+                  <!-- Canvas Viewport -->
+                  <div class="cv-viewport-container">
+                    <canvas id="cvInferenceCanvas"></canvas>
+                  </div>
+
+                  <!-- Controls Bar -->
+                  <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="text-muted" style="font-family: var(--font-tech); font-weight: 600;">ACTIVE MODEL:</span>
+                      <select id="inferenceModelSelect" class="cyber-input" style="width: 250px;">
+                        <option value="MDL-YOLO-082">YOLOv8x-MilDefense-FLIR v3.2.0</option>
+                        <option value="MDL-AERIAL-015">ResNet50-AerialTarget-Recon v2.1.4</option>
+                        <option value="MDL-SAM-099">SAM-TargetSegmenter-Mil v1.0.2 (FLAGGED)</option>
+                        <option value="MDL-EDGE-033">MobileNetV3-EdgeSecure-FLIR v4.0.1</option>
+                      </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" id="toggleTamperInferenceBtn">
+                        <i class="fas fa-biohazard"></i> Simulate Adversarial Weight Injection
+                      </button>
+                      <button class="btn-cyber btn-cyber-primary btn-cyber-sm" id="btnRunInferenceVerify">
+                        <i class="fas fa-rotate"></i> Re-Verify Proof
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Cryptographic Tensor Notarization & Telemetry -->
+            <div class="col-lg-4">
+              <div class="cyber-card h-100 d-flex flex-column justify-content-between">
+                <div class="cyber-card-header">
+                  <div class="cyber-card-title">
+                    <i class="fas fa-stamp"></i>
+                    <span>Inference Cryptographic Seal</span>
+                  </div>
+                </div>
+
+                <div class="cyber-card-body flex-grow-1">
+                  <!-- Input Image Hash -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="text-muted" style="font-size: 0.75rem; font-family: var(--font-tech); font-weight: 700; text-transform: uppercase;">
+                        1. Input Frame SHA-256:
+                      </span>
+                      <i class="far fa-copy text-info" style="cursor: pointer;" onclick="CryptoUtils.copyToClipboard(document.getElementById('infInputHashDisplay').textContent, 'Input Hash')"></i>
+                    </div>
+                    <div class="hash-display-content match" id="infInputHashDisplay" style="font-size: 0.72rem; min-height: 48px;">
+                      4b912a78e100f91a27b841a052e46890cb15a99026338b556f0814a6e01a88b5
+                    </div>
+                  </div>
+
+                  <!-- Model Weights Hash -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="text-muted" style="font-size: 0.75rem; font-family: var(--font-tech); font-weight: 700; text-transform: uppercase;">
+                        2. Registered Model Weights SHA-256:
+                      </span>
+                      <i class="far fa-copy text-info" style="cursor: pointer;" onclick="CryptoUtils.copyToClipboard(document.getElementById('infModelHashDisplay').textContent, 'Model Hash')"></i>
+                    </div>
+                    <div class="hash-display-content match" id="infModelHashDisplay" style="font-size: 0.72rem; min-height: 48px;">
+                      3e59a1042781bcf7990145da8125439a061b4028fa1548ba490d1f7c8911470e
+                    </div>
+                  </div>
+
+                  <!-- Output Tensor Cryptographic Signature -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span class="text-muted" style="font-size: 0.75rem; font-family: var(--font-tech); font-weight: 700; text-transform: uppercase;">
+                        3. Prediction Tensor Hash:
+                      </span>
+                      <i class="far fa-copy text-info" style="cursor: pointer;" onclick="CryptoUtils.copyToClipboard(document.getElementById('infOutputHashDisplay').textContent, 'Tensor Hash')"></i>
+                    </div>
+                    <div class="hash-display-content match" id="infOutputHashDisplay" style="font-size: 0.72rem; min-height: 48px;">
+                      fa7129bc84019be7402a559814cc9021bde44109f9317ab770921ec5418b7654
+                    </div>
+                  </div>
+
+                  <!-- Ledger Notarization Tx -->
+                  <div class="mb-3">
+                    <span class="text-muted d-block mb-1" style="font-size: 0.75rem; font-family: var(--font-tech); font-weight: 700; text-transform: uppercase;">
+                      4. Blockchain Notarized Receipt:
+                    </span>
+                    <div class="p-2 bg-dark rounded border border-secondary" style="font-family: var(--font-mono); font-size: 0.72rem;">
+                      <div class="text-info" id="infTxIdDisplay" style="word-break: break-all;">0x89f41b2289c091a78912e452179813de25439a06</div>
+                    </div>
+                  </div>
+
+                  <!-- Verdict Banner -->
+                  <div id="inferenceResultDetails" class="verdict-banner verified">
+                    <div class="verdict-title"><i class="fas fa-circle-check"></i> INFERENCE INTEGRITY CONFIRMED</div>
+                    <p style="margin:0; font-size: 0.8rem; color: #a7f3d0;">
+                      Prediction tensor cryptographic signature matches registered weights. Notarized on Block #4913.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 6: INTEGRITY VERIFICATION
+             ========================================================================== -->
+        <section class="view-section" id="view-integrity-verification">
+          <div class="cyber-card mb-4">
+            <div class="cyber-card-header">
+              <div class="cyber-card-title">
+                <i class="fas fa-fingerprint"></i>
+                <span>Cryptographic SHA-256 Integrity Verification Tool</span>
+              </div>
+              <button class="btn-cyber-action" id="btnResetIntegrityCheck">
+                <i class="fas fa-arrow-rotate-left"></i> Reset Comparator
+              </button>
+            </div>
+
+            <div class="cyber-card-body">
+              <p style="font-size: 0.84rem; color: var(--text-muted);">
+                Drop any image, weights file, or dataset to calculate its real-time SHA-256 hash using the Web Crypto API, 
+                and perform character-by-character comparison against the defense baseline to detect bit-rot or adversarial manipulation.
+              </p>
+
+              <!-- Upload & Selection Area -->
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="dropzone-container p-4" id="integrityDropzone">
+                    <input type="file" id="integrityFileInput" style="display: none;">
+                    <i class="fas fa-file-arrow-up text-cyan fs-2 mb-2"></i>
+                    <div class="fw-bold text-light" style="font-family: var(--font-tech); font-size: 1.05rem;">
+                      DROP FILE TO COMPUTE REAL-TIME SHA-256
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">
+                      Or click to select any file from your computer
+                    </div>
+                    <div id="integritySelectedFileInfo" class="mt-2 text-info" style="display: none; align-items: center; justify-content: center; gap: 6px; font-size: 0.82rem;"></div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 d-flex flex-column justify-content-between">
+                  <div class="p-3 rounded bg-dark border border-secondary h-100">
+                    <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;">
+                      Select Registered Defence Asset Baseline:
+                    </label>
+                    <select id="integrityAssetSelect" class="cyber-input mb-3">
+                      <!-- Populated by JavaScript -->
+                    </select>
+
+                    <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;">
+                      Or Enter Baseline Expected SHA-256 Manually:
+                    </label>
+                    <input type="text" id="manualOriginalHashInput" class="cyber-input font-monospace" placeholder="Paste 64-character hex hash here...">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Side-by-Side Hash Comparison Panels -->
+              <div class="hash-compare-panel">
+                <div class="hash-box">
+                  <div class="hash-box-title">
+                    <span id="originalHashLabel">Expected Baseline Hash</span>
+                    <span class="cyber-badge info">REGISTERED LEDGER STATE</span>
+                  </div>
+                  <div class="hash-display-content" id="originalHashDisplay">
+                    Waiting for input...
+                  </div>
+                </div>
+
+                <div class="hash-box">
+                  <div class="hash-box-title">
+                    <span>Current Computed Hash</span>
+                    <span class="cyber-badge purple">PAYLOAD STATE</span>
+                  </div>
+                  <div class="hash-display-content" id="computedHashDisplay">
+                    Waiting for file or hash...
+                  </div>
+                </div>
+              </div>
+
+              <!-- Character-by-character Visual Diff -->
+              <div class="p-3 bg-dark rounded border border-secondary mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span style="font-family: var(--font-tech); font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+                    <i class="fas fa-code-compare me-1"></i> Character-by-Character Visual Diff Analysis:
+                  </span>
+                  <div class="d-flex gap-3" style="font-size: 0.78rem; font-family: var(--font-mono);">
+                    <span>Similarity: <strong id="hashSimilarityMetric" class="text-info">0%</strong></span>
+                    <span>Anomalies: <strong id="hashMismatchCount" class="text-danger">0 bit-diffs</strong></span>
+                  </div>
+                </div>
+                <div id="hashDiffVisualizer" style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; word-break: break-all; min-height: 28px;">
+                  <span class="text-muted">Perform comparison to visualize bit-diff...</span>
+                </div>
+              </div>
+
+              <!-- Tamper Simulator Action Bar -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <button class="btn-cyber btn-cyber-danger" id="btnSimulateTamper">
+                  <i class="fas fa-bug"></i> Simulate 1-Bit Mutation / Adversarial Tampering
+                </button>
+                <div style="font-size: 0.75rem; color: var(--text-dim);">
+                  <i class="fas fa-shield-cat me-1"></i> Tests algorithmic tamper detection against bit-rot, truncation & backdoors.
+                </div>
+              </div>
+
+              <!-- Large Glowing Verdict Banner -->
+              <div id="integrityVerdictBanner" class="verdict-banner" style="display: none;">
+                <!-- Populated dynamically by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 7: BLOCKCHAIN LEDGER
+             ========================================================================== -->
+        <section class="view-section" id="view-blockchain-ledger">
+          
+          <!-- Block Stream Cards -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 style="font-family: var(--font-tech); font-weight: 700; color: var(--text-bright); text-transform: uppercase; margin: 0;">
+              <i class="fas fa-cubes text-purple me-2"></i> Recent Finalized Defence Blocks
+            </h4>
+            <button class="btn-cyber btn-cyber-primary btn-cyber-sm" id="btnSimulateMineBlock">
+              <i class="fas fa-hammer"></i> Seal & Mine New Block
+            </button>
+          </div>
+
+          <div class="block-card-stream" id="ledgerBlockStream">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <!-- Ledger Transactions Table Card -->
+          <div class="cyber-card">
+            <div class="cyber-card-header flex-wrap gap-2">
+              <div class="cyber-card-title">
+                <i class="fas fa-receipt"></i>
+                <span>Immutable Transaction Ledger</span>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <input type="text" id="ledgerSearchInput" class="cyber-input" placeholder="Search by TxID, Asset ID, Hash..." style="width: 250px;">
+                <div class="btn-group" role="group">
+                  <button class="btn-cyber btn-cyber-secondary btn-cyber-sm active" data-ledger-filter="ALL">All</button>
+                  <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-ledger-filter="COMMITTED">Committed</button>
+                  <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-ledger-filter="FLAGGED">Flagged Tamper</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cyber-card-body p-0">
+              <div class="table-responsive-custom">
+                <table class="cyber-table">
+                  <thead>
+                    <tr>
+                      <th>Asset ID / Name</th>
+                      <th>SHA-256 Checksum</th>
+                      <th>Contributor</th>
+                      <th>Block</th>
+                      <th>Transaction ID</th>
+                      <th>Timestamp</th>
+                      <th>Status</th>
+                      <th class="text-end">Proof</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledgerTransactionsTableBody">
+                    <!-- Populated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 8: CONTRIBUTORS
+             ========================================================================== -->
+        <section class="view-section" id="view-contributors">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+              <h3 style="font-family: var(--font-display); font-weight: 700; color: var(--text-bright); margin: 0;">
+                MULTI-CONTRIBUTOR DIRECTORY
+              </h3>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">
+                Verified defence research laboratories, military units, and contracted AI entities
+              </p>
+            </div>
+
+            <!-- Clearance Filter Tabs -->
+            <div class="btn-group" role="group">
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm active" data-contributor-filter="ALL">All Clearances</button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-contributor-filter="LVL5">Level 5 (Top Secret)</button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-contributor-filter="LVL4">Level 4 (Secret)</button>
+              <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" data-contributor-filter="LVL3">Level 3 (Audit)</button>
+            </div>
+          </div>
+
+          <!-- Contributors Cards Grid -->
+          <div class="contributor-grid" id="contributorsGrid">
+            <!-- Populated by JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             PAGE 9: AUDIT HISTORY
+             ========================================================================== -->
+        <section class="view-section" id="view-audit-history">
+          <div class="cyber-card">
+            <div class="cyber-card-header flex-wrap gap-2">
+              <div class="cyber-card-title">
+                <i class="fas fa-clock-rotate-left"></i>
+                <span>Chronological Security Event & Audit Log</span>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <input type="text" id="auditSearchInput" class="cyber-input" placeholder="Search audit trail..." style="width: 200px;">
+                <select id="auditSeverityFilter" class="cyber-input" style="width: 140px;">
+                  <option value="ALL">All Severities</option>
+                  <option value="CRITICAL">Critical Alarms</option>
+                  <option value="WARNING">Warnings</option>
+                  <option value="SUCCESS">Secure Events</option>
+                  <option value="INFO">Info</option>
+                </select>
+                <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" id="btnExportAuditJson">
+                  <i class="fas fa-file-code"></i> Export JSON
+                </button>
+                <button class="btn-cyber btn-cyber-secondary btn-cyber-sm" id="btnExportAuditCsv">
+                  <i class="fas fa-file-csv"></i> Export CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="cyber-card-body p-0">
+              <div class="table-responsive-custom">
+                <table class="cyber-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Severity</th>
+                      <th>Event Type / Code</th>
+                      <th>Actor / Target</th>
+                      <th>Security Details</th>
+                      <th>Proof TxID</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditHistoryTableBody">
+                    <!-- Populated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       CYBER MODALS
+       ========================================================================== -->
+  <!-- 1. Register New Model Modal -->
+  <div class="modal-backdrop-cyber" id="registerModelModal">
+    <div class="modal-content-cyber">
+      <div class="modal-header-cyber">
+        <div class="cyber-card-title"><i class="fas fa-brain text-info"></i> Register & Seal AI Model</div>
+        <button class="btn-cyber-action" onclick="App.closeModal('registerModelModal')">&times;</button>
+      </div>
+      <form id="registerModelForm">
+        <div class="modal-body-cyber">
+          <div class="mb-3">
+            <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.8rem; text-transform: uppercase;">Model Name</label>
+            <input type="text" id="regModelName" class="cyber-input" placeholder="e.g. YOLOv8x-DeepPerimeter-v2" required>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.8rem; text-transform: uppercase;">Version</label>
+              <input type="text" id="regModelVersion" class="cyber-input font-monospace" placeholder="v2.4.0">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.8rem; text-transform: uppercase;">Parameter Size</label>
+              <input type="text" id="regModelParams" class="cyber-input font-monospace" placeholder="42.5M">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.8rem; text-transform: uppercase;">Architecture Backbone</label>
+            <input type="text" id="regModelArch" class="cyber-input" placeholder="e.g. DarkNet / Swin Transformer / ResNet-50">
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-muted" style="font-family: var(--font-tech); font-size: 0.8rem; text-transform: uppercase;">Pre-computed Weights SHA-256 Checksum (Optional)</label>
+            <input type="text" id="regModelHash" class="cyber-input font-monospace" placeholder="Leave blank to auto-generate sealed hash">
+          </div>
+        </div>
+        <div class="modal-footer-cyber">
+          <button type="button" class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.closeModal('registerModelModal')">Cancel</button>
+          <button type="submit" class="btn-cyber btn-cyber-primary btn-cyber-sm">
+            <i class="fas fa-lock"></i> Notarize & Seal Weights
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Dataset Merkle Proof Modal -->
+  <div class="modal-backdrop-cyber" id="datasetProofModal">
+    <div class="modal-content-cyber">
+      <div class="modal-header-cyber">
+        <div class="cyber-card-title"><i class="fas fa-shield text-info"></i> Dataset Cryptographic Receipt</div>
+        <button class="btn-cyber-action" onclick="App.closeModal('datasetProofModal')">&times;</button>
+      </div>
+      <div class="modal-body-cyber" id="datasetProofModalBody">
+        <!-- Injected by JavaScript -->
+      </div>
+      <div class="modal-footer-cyber">
+        <button type="button" class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.closeModal('datasetProofModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Blockchain Transaction Receipt Modal -->
+  <div class="modal-backdrop-cyber" id="ledgerTxDetailModal">
+    <div class="modal-content-cyber">
+      <div class="modal-header-cyber">
+        <div class="cyber-card-title"><i class="fas fa-receipt text-purple"></i> Blockchain Consensus Proof</div>
+        <button class="btn-cyber-action" onclick="App.closeModal('ledgerTxDetailModal')">&times;</button>
+      </div>
+      <div class="modal-body-cyber" id="ledgerTxModalBody">
+        <!-- Injected by JavaScript -->
+      </div>
+      <div class="modal-footer-cyber">
+        <button type="button" class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.closeModal('ledgerTxDetailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Model Details Modal -->
+  <div class="modal-backdrop-cyber" id="modelDetailsModal">
+    <div class="modal-content-cyber">
+      <div class="modal-header-cyber">
+        <div class="cyber-card-title"><i class="fas fa-microchip text-info"></i> Model Architecture & Weights Receipt</div>
+        <button class="btn-cyber-action" onclick="App.closeModal('modelDetailsModal')">&times;</button>
+      </div>
+      <div class="modal-body-cyber" id="modelDetailsModalBody">
+        <!-- Injected by JavaScript -->
+      </div>
+      <div class="modal-footer-cyber">
+        <button type="button" class="btn-cyber btn-cyber-secondary btn-cyber-sm" onclick="App.closeModal('modelDetailsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <!-- Modular Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/crypto-utils.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/inference.js"></script>
+  <script src="js/integrity.js"></script>
+  <script src="js/ledger.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV IntegrityGuard – Inference</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        body {font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #e0e0e0; min-height: 100vh; margin:0; display:flex; flex-direction:column; align-items:center; padding:2rem;}
+        .card {background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border-radius:12px; padding:1.5rem; width:100%; max-width:800px; margin-top:1rem; box-shadow:0 4px 30px rgba(0,0,0,0.5);}
+        .dropzone {border:2px dashed #4a90e2; border-radius:8px; padding:2rem; text-align:center; cursor:pointer; transition:background 0.3s;}
+        .dropzone.dragover {background: rgba(74,144,226,0.2);}
+        #previewContainer img {max-width:100%; border-radius:8px; margin-top:1rem;}
+        .badge {display:inline-block; padding:0.3rem 0.6rem; border-radius:6px; font-weight:600;}
+        .badge.verified {background:#34d399; color:#1a1a1a;}
+        .badge.tampered {background:#f43f5e; color:#fff;}
+        table {width:100%; border-collapse:collapse; margin-top:1rem;}
+        th, td {padding:0.5rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.1);} 
+        th {background:rgba(255,255,255,0.05);} 
+        .spinner {margin-top:1rem;}
+    </style>
+</head>
+<body>
+    <h1>🛡️ CV IntegrityGuard – Inference Playground</h1>
+    <div class="card">
+        <div id="dropzone" class="dropzone">
+            <p>Click or drag an image here (PNG, JPG, JPEG, max 10 MiB)</p>
+            <input type="file" id="fileInput" accept="image/png, image/jpeg" style="display:none;" />
+        </div>
+        <div id="previewContainer"></div>
+        <button id="runBtn" disabled style="margin-top:1rem;">Run Detection</button>
+        <div id="spinner" class="spinner" style="display:none;">⏳ Processing...</div>
+        <div id="resultCard" class="card" style="display:none; margin-top:1rem;">
+            <h2>Inference Result</h2>
+            <p><strong>Model:</strong> <span id="modelName"></span> (<span id="modelVersion"></span>)</p>
+            <p><strong>Timestamp:</strong> <span id="timestamp"></span></p>
+            <p><strong>Input SHA‑256:</strong> <code id="inputHash"></code></p>
+            <p><strong>Output SHA‑256:</strong> <code id="outputHash"></code></p>
+            <p><strong>Status:</strong> <span id="statusBadge" class="badge"></span></p>
+            <div id="images">
+                <h3>Original Image</h3>
+                <img id="origImg" src="" alt="Original" />
+                <h3>Annotated Image</h3>
+                <img id="annotImg" src="" alt="Annotated" />
+            </div>
+            <h3>Detections</h3>
+            <table id="detectTable"><thead><tr><th>Object</th><th>Confidence</th><th>Box (x1,y1,x2,y2)</th></tr></thead><tbody></tbody></table>
+        </div>
+    </div>
+    <script>
+// Inline inference JS (same as external file)
+document.addEventListener('DOMContentLoaded', () => {
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const previewContainer = document.getElementById('previewContainer');
+  const runBtn = document.getElementById('runBtn');
+  const spinner = document.getElementById('spinner');
+  const resultCard = document.getElementById('resultCard');
+  const statusBadge = document.getElementById('statusBadge');
+  const modelNameEl = document.getElementById('modelName');
+  const modelVersionEl = document.getElementById('modelVersion');
+  const timestampEl = document.getElementById('timestamp');
+  const inputHashEl = document.getElementById('inputHash');
+  const outputHashEl = document.getElementById('outputHash');
+  const origImg = document.getElementById('origImg');
+  const annotImg = document.getElementById('annotImg');
+  const detectTableBody = document.querySelector('#detectTable tbody');
+
+  let selectedFile = null;
+
+  const resetUI = () => {
+    resultCard.style.display = 'none';
+    statusBadge.textContent = '';
+    statusBadge.className = 'badge';
+    detectTableBody.innerHTML = '';
+  };
+
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault(); dropzone.classList.remove('dragover');
+    const files = e.dataTransfer.files; if (files.length) handleFile(files[0]);
+  });
+  dropzone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => { if (fileInput.files.length) handleFile(fileInput.files[0]); });
+
+  const handleFile = file => {
+    resetUI(); selectedFile = file; const reader = new FileReader();
+    reader.onload = ev => { previewContainer.innerHTML = `<img src="${ev.target.result}" alt="Preview" />`; runBtn.disabled = false; };
+    reader.readAsDataURL(file);
+  };
+
+  runBtn.addEventListener('click', async () => {
+    if (!selectedFile) return; runBtn.disabled = true; spinner.style.display = 'block';
+    const formData = new FormData(); formData.append('file', selectedFile);
+    try {
+      const resp = await fetch('/api/upload', { method: 'POST', body: formData });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'Inference failed');
+      modelNameEl.textContent = data.model_name;
+      modelVersionEl.textContent = data.model_version;
+      timestampEl.textContent = new Date(data.timestamp).toLocaleString();
+      inputHashEl.textContent = data.input_hash;
+      outputHashEl.textContent = data.output_hash;
+      const status = data.verification_status.toUpperCase();
+      statusBadge.textContent = status;
+      statusBadge.className = `badge ${status === 'VERIFIED' ? 'verified' : 'tampered'}`;
+      origImg.src = data.original_image_url;
+      annotImg.src = data.annotated_image_url;
+      data.objects.forEach(det => {
+        const tr = document.createElement('tr');
+        const nameTd = document.createElement('td'); nameTd.textContent = det.name;
+        const confTd = document.createElement('td'); confTd.textContent = `${(det.confidence * 100).toFixed(2)}%`;
+        const boxTd = document.createElement('td'); boxTd.textContent = det.box.join(', ');
+        tr.append(nameTd, confTd, boxTd);
+        detectTableBody.appendChild(tr);
+      });
+      resultCard.style.display = 'block';
+    } catch (err) { alert(err.message); }
+    finally { spinner.style.display = 'none'; runBtn.disabled = false; }
+  });
+});
+</script>
+</body>
+</html>
